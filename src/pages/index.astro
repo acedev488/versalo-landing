@@ -1,0 +1,710 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import fontUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import faviconUrl from '../assets/favicon.svg?url&no-inline';
+import ogImage from '../assets/og.png';
+
+const title = 'Versalo: translate your Shopify store into 30 languages';
+const description =
+  'Versalo translates your whole Shopify store into 30 languages in one click. Reach shoppers in their own language for $19/month.';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = new URL(ogImage.src, Astro.site);
+
+const listings = [
+  { lang: 'en', label: 'English', name: 'Linen apron', text: 'Washed linen with two deep pockets.', button: 'Add to cart' },
+  { lang: 'de', label: 'Deutsch', name: 'Leinenschürze', text: 'Gewaschenes Leinen mit zwei tiefen Taschen.', button: 'In den Warenkorb' },
+  { lang: 'fr', label: 'Français', name: 'Tablier en lin', text: 'Lin lavé, avec deux poches profondes.', button: 'Ajouter au panier' },
+  { lang: 'es', label: 'Español', name: 'Delantal de lino', text: 'Lino lavado con dos bolsillos profundos.', button: 'Añadir al carrito' },
+  { lang: 'ja', label: '日本語', name: 'リネンエプロン', text: 'ウォッシュドリネン、深めのポケット2つ付き。', button: 'カートに追加' },
+  { lang: 'ar', label: 'العربية', name: 'مريلة كتان', text: 'كتان مغسول بجيبين عميقين.', button: 'أضف إلى السلة' },
+];
+const initialLang = 'de';
+
+const languages = [
+  ['de', 'Deutsch'], ['fr', 'Français'], ['es', 'Español'], ['it', 'Italiano'], ['pt', 'Português'],
+  ['ja', '日本語'], ['nl', 'Nederlands'], ['pl', 'Polski'], ['ar', 'العربية'], ['sv', 'Svenska'],
+  ['da', 'Dansk'], ['ko', '한국어'], ['no', 'Norsk'], ['fi', 'Suomi'], ['el', 'Ελληνικά'],
+  ['cs', 'Čeština'], ['sk', 'Slovenčina'], ['hi', 'हिन्दी'], ['hu', 'Magyar'], ['ro', 'Română'],
+  ['uk', 'Українська'], ['bg', 'Български'], ['zh', '中文'], ['tr', 'Türkçe'], ['he', 'עברית'],
+  ['vi', 'Tiếng Việt'], ['th', 'ไทย'], ['id', 'Bahasa Indonesia'], ['bn', 'বাংলা'], ['ms', 'Bahasa Melayu'],
+];
+
+const benefits = [
+  {
+    title: 'Translate everything at once',
+    text: 'One click covers products, collections, pages, menus, buttons and policies. Your theme design and original text stay as they are, and you choose when each language goes live.',
+    from: 'Linen apron',
+    to: 'Leinenschürze',
+    lang: 'de',
+  },
+  {
+    title: 'Get found by shoppers abroad',
+    text: 'Each language gets its own pages, titles and descriptions, so shoppers can find you with the words they actually type.',
+    from: '/products/linen-apron',
+    to: '/fr/products/tablier-en-lin',
+    lang: 'fr',
+  },
+  {
+    title: 'Stay translated as you grow',
+    text: 'Add a product or edit a page and the other languages update too. Reword any line yourself, and your version stays.',
+    from: 'New: linen napkins',
+    to: 'Nuevo: servilletas de lino',
+    lang: 'es',
+  },
+];
+
+const planFeatures = [
+  'Your whole store: products, collections, pages, menus, buttons and policies',
+  'All 30 languages',
+  'Automatic updates when your store changes',
+  'Edit any translation yourself',
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Versalo" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content="Sell in 30 languages by Friday" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={ogImage.width} />
+    <meta property="og:image:height" content={ogImage.height} />
+    <meta property="og:image:alt" content="Sell in 30 languages by Friday. One-click translation for Shopify stores, shown on a product page in German." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffcf33" />
+    <link rel="icon" type="image/svg+xml" href={faviconUrl} />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap topbar">
+        <span class="logo"><img src={faviconUrl} alt="" width="30" height="30" />Versalo</span>
+        <nav aria-label="Main">
+          <a href="#benefits">Benefits</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1>Sell in 30 languages by Friday</h1>
+            <p class="lead">
+              Versalo is an app that translates your whole Shopify store in one click. Use the days before
+              Friday to change any wording you like and choose which languages go live.
+            </p>
+            <a class="button" href="#signup">Sign up for $19/month</a>
+          </div>
+
+          <section class="demo" aria-label="Example product translated by Versalo">
+            <div class="product">
+              <svg viewBox="0 0 320 220" aria-hidden="true">
+                <path d="M132 62C126 14 194 14 188 62" fill="none" stroke="#16203a" stroke-width="5"></path>
+                <path d="M126 110C92 104 78 118 62 112M194 110c34-6 48 8 64 2" fill="none" stroke="#16203a" stroke-width="5" stroke-linecap="round"></path>
+                <path d="M130 60h60c0 26 8 42 26 50v92H104v-92c18-8 26-24 26-50z" fill="#2f4fd0"></path>
+                <path d="M118 138h38v34h-38zM164 138h38v34h-38z" fill="#4a69e2"></path>
+                <path d="M118 145h38M164 145h38" stroke="#dfe6fb" stroke-width="2" stroke-dasharray="5 4"></path>
+              </svg>
+              <div class="chips" role="group" aria-label="Show the product in">
+                {
+                  listings.map(({ lang, label }) => (
+                    <button type="button" lang={lang} data-lang={lang} aria-pressed={String(lang === initialLang)}>
+                      {label}
+                    </button>
+                  ))
+                }
+              </div>
+              <div class="listings">
+                {
+                  listings.map(({ lang, name, text, button }) => (
+                    <div class="listing" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-listing={lang} data-active={String(lang === initialLang)}>
+                      <p class="product-name">{name}</p>
+                      <p>{text}</p>
+                      <p class="product-buy">
+                        <span>$48</span>
+                        <span class="cart">{button}</span>
+                      </p>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="languages" aria-labelledby="languages-title">
+        <div class="wrap">
+          <h2 id="languages-title">Your Shopify store in all 30 languages</h2>
+          <ul>
+            {languages.map(([lang, name]) => <li lang={lang}>{name}</li>)}
+          </ul>
+          <a class="button button-yellow" href="#signup">Sign up for $19/month</a>
+        </div>
+      </section>
+
+      <section class="wrap benefits" id="benefits" aria-labelledby="benefits-title">
+        <h2 id="benefits-title">More countries, no extra busywork</h2>
+        <div class="benefit-grid">
+          {
+            benefits.map(({ title, text, from, to, lang }) => (
+              <article>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <p class="example">
+                  <span>{from}</span>
+                  <span class="translated" lang={lang}>{to}</span>
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="start" id="pricing" aria-labelledby="pricing-title">
+        <div class="wrap start-grid">
+          <div class="tag">
+            <h2 id="pricing-title">Starter</h2>
+            <p class="price"><strong>$19</strong>/month</p>
+            <ul>
+              {planFeatures.map((feature) => <li>{feature}</li>)}
+            </ul>
+          </div>
+
+          <div class="signup" id="signup">
+            <h2>Get your store ready for Friday</h2>
+            <p class="signup-intro">Starter is $19/month for your whole store in all 30 languages.</p>
+            <noscript><p class="note">Turn on JavaScript to sign up.</p></noscript>
+            {/* Without JavaScript, "dialog" stops the browser putting the name and email in the URL. */}
+            <form id="signup-form" method="dialog" novalidate>
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+                <p class="error" id="name-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+                <p class="error" id="email-error" role="alert"></p>
+              </div>
+              <button class="button" type="submit">Sign up for Starter</button>
+              <p class="note">This form doesn't charge you or change your store.</p>
+            </form>
+            <p class="success" id="signup-success" role="status" tabindex="-1" hidden></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>Versalo is a fictional product made for a demo. It is not affiliated with Shopify.</p>
+    </footer>
+
+    {/* Inline so the build leaves the generate_lead call exactly as written. */}
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+
+      const chips = document.querySelectorAll('[data-lang]');
+      const listings = document.querySelectorAll('[data-listing]');
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
+          listings.forEach((listing) => {
+            listing.dataset.active = String(listing.dataset.listing === chip.dataset.lang);
+          });
+        });
+      });
+
+      const form = document.getElementById('signup-form');
+      const success = document.getElementById('signup-success');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+
+      /**
+       * Returns the error for the name field.
+       * @returns {string} Error text, or an empty string when valid.
+       */
+      function getNameError() {
+        return nameInput.value.trim() ? '' : 'Enter your name.';
+      }
+
+      /**
+       * Returns the error for the email field.
+       * @returns {string} Error text, or an empty string when valid.
+       */
+      function getEmailError() {
+        // Browsers accept addresses without a dot in the domain, such as name@shop.
+        const isValid = emailInput.validity.valid && /@.+\../.test(emailInput.value);
+        return isValid ? '' : 'Enter a valid email, like name@yourstore.com.';
+      }
+
+      /**
+       * Shows or clears the error next to a field.
+       * @param {HTMLInputElement} input - Field the error belongs to.
+       * @param {string} message - Error text, or an empty string to clear it.
+       */
+      function showError(input, message) {
+        input.setAttribute('aria-invalid', String(Boolean(message)));
+        document.getElementById(`${input.id}-error`).textContent = message;
+      }
+
+      [[nameInput, getNameError], [emailInput, getEmailError]].forEach(([input, getError]) => {
+        input.addEventListener('input', () => {
+          if (!getError()) showError(input, '');
+        });
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        showError(nameInput, getNameError());
+        showError(emailInput, getEmailError());
+
+        const firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) {
+          // Scroll the whole field into view, so its label shows on short screens.
+          firstInvalid.focus({ preventScroll: true });
+          firstInvalid.closest('.field').scrollIntoView({ block: 'nearest' });
+          return;
+        }
+
+        success.textContent = `Thanks, ${nameInput.value.trim()}. You're signed up for Starter. You haven't paid anything, and your store hasn't changed.`;
+        form.remove();
+        success.hidden = false;
+        success.focus();
+        window.dataLayer.push({event: "generate_lead", plan: "starter"});
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --ink: #16203a;
+    --yellow: #ffcf33;
+    --blue: #2f4fd0;
+    --mist: #eef1fb;
+    --muted: #4a5470;
+    --error: #b3261e;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--ink);
+    background: #fff;
+    font: 400 1.0625rem/1.55 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(1.875rem, 4.5vw, 2.75rem);
+    font-weight: 750;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    width: min(100% - 2.5rem, 70rem);
+    margin-inline: auto;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.9rem 1.5rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: var(--ink);
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button:hover {
+    background: #2a3760;
+  }
+
+  .button-yellow {
+    margin-top: 2rem;
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  .button-yellow:hover {
+    background: #ffdd70;
+  }
+
+  .button-yellow:focus-visible {
+    outline-color: #fff;
+  }
+
+  .hero {
+    background: var(--yellow);
+  }
+
+  /* Overlap by a pixel to avoid a hairline gap on fractional screen densities. */
+  header.hero {
+    margin-bottom: -1px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.25rem;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .topbar nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .topbar a {
+    padding-block: 0.6rem;
+    color: inherit;
+    font-weight: 550;
+    text-underline-offset: 0.25em;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 2rem;
+    padding-block: 1.25rem 4rem;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 7.4vw, 5.25rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  .lead {
+    max-width: 34rem;
+    margin-block: 1.5rem 2rem;
+    font-size: 1.1875rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem 0;
+  }
+
+  .chips button {
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--ink);
+    border-radius: 0.6rem;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .chips button[aria-pressed='true'] {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .product {
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #fff;
+  }
+
+  .product svg {
+    display: block;
+    width: 100%;
+    height: 8rem;
+    background: #dfe6fb;
+  }
+
+  /* All languages share one cell, so switching never moves the page. */
+  .listings {
+    display: grid;
+  }
+
+  .listing {
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+
+  .listing[data-active='false'] {
+    visibility: hidden;
+  }
+
+  .product-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .product-buy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 1rem;
+    font-weight: 650;
+  }
+
+  .cart {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .languages {
+    padding-block: 3.5rem;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .languages ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    margin-top: 1.5rem;
+    color: var(--yellow);
+    font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+    font-weight: 550;
+  }
+
+  .benefits {
+    padding-block: 5rem;
+  }
+
+  .benefit-grid {
+    display: grid;
+    gap: 2.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .benefits article {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .benefits article > p:not(.example) {
+    color: var(--muted);
+  }
+
+  .example {
+    display: grid;
+    margin-top: auto;
+    padding: 0.9rem 1.1rem;
+    border-radius: 0.6rem;
+    background: var(--mist);
+    overflow-wrap: anywhere;
+  }
+
+  .translated {
+    color: var(--blue);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .start {
+    padding-block: 5rem;
+    background: var(--mist);
+  }
+
+  .start-grid {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  /* Price tag: cut top corners and a punched hole. */
+  .tag {
+    padding: 4.5rem 2rem 2.25rem;
+    border-radius: 0 0 1rem 1rem;
+    background: radial-gradient(circle at 50% 2.25rem, var(--mist) 0.7rem, var(--yellow) 0.75rem);
+    clip-path: polygon(3rem 0, calc(100% - 3rem) 0, 100% 3rem, 100% 100%, 0 100%, 0 3rem);
+  }
+
+  .price {
+    margin-block: 0.5rem 1.25rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+
+  .price strong {
+    margin-right: 0.06em;
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .tag li {
+    padding-block: 0.6rem;
+    border-top: 1px solid rgb(22 32 58 / 0.25);
+  }
+
+  .signup {
+    scroll-margin-top: 2rem;
+  }
+
+  .signup-intro {
+    margin-top: 0.75rem;
+  }
+
+  form {
+    margin-top: 1.75rem;
+  }
+
+  .note {
+    margin-top: 0.75rem;
+    color: var(--muted);
+  }
+
+  .field {
+    margin-bottom: 1.25rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 650;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #7a849f;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+  }
+
+  input[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+
+  .error {
+    color: var(--error);
+    font-weight: 600;
+  }
+
+  .error:not(:empty) {
+    margin-top: 0.4rem;
+  }
+
+  .success {
+    margin-top: 1.75rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.6rem;
+    background: #d9f2e3;
+    color: #0d4a2a;
+    font-size: 1.1875rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    padding-block: 2rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 56rem) {
+    .hero-grid {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding-block: 3rem 5rem;
+    }
+
+    .product svg {
+      height: auto;
+    }
+
+    .benefit-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .start-grid {
+      grid-template-columns: 1fr 1.25fr;
+      gap: 5rem;
+      align-items: center;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .button {
+      border: 2px solid;
+    }
+
+    .chips button[aria-pressed='true'] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      outline-color: CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+</style>
